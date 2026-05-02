@@ -1,99 +1,170 @@
-# Java Test Automation Framework
+# Java QA Automation Framework (Selenium, Playwright, API, BDD)
 
-A clean portfolio-style Java automation framework demonstrating UI automation, API testing, BDD structure, and CI/CD practices.
+This repository demonstrates a production-style QA automation framework built using Java. It includes UI automation with Selenium WebDriver and Playwright Java, API testing using RestAssured, and BDD using Cucumber/Gherkin.
 
-This project is designed to show how I structure maintainable, scalable, and reliable automated tests using modern QA engineering principles.
+The framework is designed for scalability, reliability, and CI/CD integration — reflecting real-world QA automation practices.
 
-## What This Repository Demonstrates
+---
 
-- Selenium WebDriver UI automation
-- Playwright Java UI automation
-- REST API testing using RestAssured
-- BDD-style tests using Cucumber/Gherkin
-- Shared configuration management
-- Page Object Model design
-- Reusable test utilities
-- GitHub Actions CI pipeline
-- Flaky test reduction principles
+## 🚀 What This Framework Solves
 
-## Tech Stack
+- Improves regression coverage across UI and API layers  
+- Reduces flaky test failures through better test design  
+- Enables fast feedback in CI pipelines  
+- Supports scalable and maintainable automation  
+- Demonstrates clean framework architecture  
 
-| Area | Tooling |
-|---|---|
-| Language | Java 17 |
-| Build Tool | Maven |
-| UI Automation | Selenium WebDriver, Playwright Java |
-| API Testing | RestAssured |
-| Test Runner | JUnit 5 |
-| BDD | Cucumber |
-| CI/CD | GitHub Actions |
+---
 
-## Project Structure
+## 🧠 Key Features
+
+- Selenium WebDriver UI automation  
+- Playwright Java UI automation  
+- REST API testing using RestAssured  
+- Cucumber BDD with Gherkin scenarios  
+- Page Object Model design pattern  
+- Shared configuration management  
+- GitHub Actions CI pipeline  
+- Flaky test reduction strategy  
+
+---
+
+## 🔧 Tech Stack
+
+- Java 17  
+- Maven  
+- Selenium WebDriver  
+- Playwright Java  
+- RestAssured  
+- JUnit 5  
+- Cucumber / Gherkin  
+- GitHub Actions  
+
+---
+
+## 📁 Project Structure
 
 ```text
 java-test-automation-framework/
-  src/test/java/com/prashanth/framework/
-    api/              REST API tests
-    bdd/steps/        Cucumber step definitions
-    config/           Configuration handling
-    core/             Shared base classes/utilities
-    pages/            Page Object classes
-    playwright/       Playwright UI tests
-    selenium/         Selenium UI tests
-  src/test/resources/
-    features/         Gherkin feature files
-  docs/               Architecture and strategy notes
-  .github/workflows/  CI pipeline
+├── src/
+│   └── test/
+│       ├── java/
+│       │   └── com/prashanth/framework/
+│       │       ├── api/
+│       │       ├── bdd/
+│       │       ├── config/
+│       │       ├── core/
+│       │       ├── pages/
+│       │       ├── playwright/
+│       │       └── selenium/
+│       └── resources/
+│           └── features/
+├── docs/
+└── .github/workflows/
 ```
 
-## Design Principles
-
-This framework follows:
-
-- Single Responsibility Principle
-- Clear separation between test logic and page interaction logic
-- Reusable components and utilities
-- Stable locator strategy
-- API-first validation where appropriate
-- Readable and maintainable test design
-
-## How to Run
+## ▶️ How to Run
 
 ### Prerequisites
 
-- Java 17+
-- Maven
+- Java 17+  
+- Maven installed  
+- Chrome / Chromium browser  
+
+---
+
+### Install dependencies
+
+mvn clean install -DskipTests
+
+---
 
 ### Run all tests
 
-```bash
 mvn clean test
-```
 
-### Run Selenium tests only
+---
 
-```bash
-mvn test -Dgroups=selenium
-```
+### Run specific test groups
 
-### Run API tests only
+mvn test -Dgroups=selenium  
+mvn test -Dgroups=playwright  
+mvn test -Dgroups=api  
 
-```bash
-mvn test -Dgroups=api
-```
+---
 
-### Run Playwright tests only
+## ⚡ Flaky Test Reduction Strategy
 
-```bash
-mvn test -Dgroups=playwright
-```
+Flaky tests reduce trust in automation and slow down delivery.
 
-## Notes
+This framework follows best practices to minimise instability:
 
-The sample tests use public demo endpoints/pages where possible. In a real client project, these would be connected to test environments, test data, CI quality gates, reporting, and environment-specific configuration.
+- Avoid fixed sleeps where possible  
+- Use condition-based waits  
+- Use stable locator strategies  
+- Keep tests independent and repeatable  
+- Validate business logic via API where possible  
+- Keep UI tests focused on real user journeys  
+- Capture logs and results in CI  
 
-## Why This Matters
+The goal is not just passing tests, but reliable and actionable test results.
 
-Good automation is not just about writing tests. It is about building a reliable feedback system that helps teams release software with confidence.
+---
 
-This project demonstrates how I approach automation framework design with maintainability, stability, and long-term scalability in mind.
+## 🔄 CI/CD Integration
+
+This framework includes a GitHub Actions pipeline that:
+
+- Checks out the repository  
+- Sets up Java environment  
+- Restores Maven dependencies  
+- Executes automated tests  
+- Provides fast feedback on commits and pull requests  
+
+---
+
+## 📊 Example Test Output
+
+Below is a sample representation of how tests are executed and validated across UI, API, and CI/CD layers within this framework.
+
+<img width="1536" height="1024" alt="Example-output-java" src="https://github.com/user-attachments/assets/2fa0ce60-5b35-4745-81a9-a55f7d0376c2" />
+
+
+This includes:
+- Test execution results  
+- UI test execution (Playwright/Selenium)  
+- API response validation  
+- CI/CD pipeline execution  
+
+---
+
+## 📊 Example Use Cases
+
+This framework can be used for:
+
+- UI regression testing  
+- API validation and contract checks  
+- BDD acceptance testing  
+- Cross-browser test automation  
+- CI/CD quality gates  
+- Automation framework scaling  
+
+---
+
+## 🏢 Real-World Context
+
+This project is a simplified representation of frameworks I have built and worked with in professional environments.
+
+It reflects real-world QA automation practices focused on maintainability, reliability, and scalability rather than simple test scripts.
+
+---
+
+## 📌 Notes
+
+- Sample tests use public demo endpoints and pages  
+- In real-world usage, this would integrate with:
+  - Test environments  
+  - Test data management  
+  - Reporting tools  
+  - CI quality gates  
+  - Parallel execution  
